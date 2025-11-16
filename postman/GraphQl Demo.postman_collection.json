@@ -1,0 +1,276 @@
+{
+	"info": {
+		"_postman_id": "0a904252-75b8-4ed2-b034-29b52cb0543a",
+		"name": "GraphQl Demo",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "15016816",
+		"_collection_link": "https://red-meadow-634876.postman.co/workspace/Tipico~362adc42-4c35-433d-b74f-47304c98b4c6/collection/15016816-0a904252-75b8-4ed2-b034-29b52cb0543a?action=share&source=collection_link&creator=15016816"
+	},
+	"item": [
+		{
+			"name": "GET Customers",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "{ \n    customerByEmail(email: \"crobinson9@tuttocitta.it\") {\n          id firstName lastName\n\n    }\n}\n\n",
+						"variables": ""
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/graphql",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create Customer",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"query\": \"mutation AddCustomer($input: CreateCustomer!) { addCustomer(input: $input) { id firstName email } }\",\n  \"variables\": {\n    \"input\": {\n      \"firstName\": \"John\",\n      \"lastName\": \"Doe\",\n      \"email\": \"john.doe@example.com\",\n      \"phoneNumber\": \"123456789\",\n      \"address\": \"Street 1\",\n      \"city\": \"London\",\n      \"state\": \"LD\",\n      \"zipCode\": \"11111\"\n    }\n  }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/graphql",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Complex graphQl",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept-Encoding",
+						"value": "gzip, deflate, br"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Connection",
+						"value": "keep-alive"
+					},
+					{
+						"key": "DNT",
+						"value": "1"
+					},
+					{
+						"key": "Origin",
+						"value": "chrome-extension://gmehhhfompinmcoabokhckceachkjmha"
+					}
+				],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "{\n    products {\n        id\n        name\n        price\n        variety\n        status\n        }\n}",
+						"variables": ""
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/graphql",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Get Complex graphQl By Orders",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept-Encoding",
+						"value": "gzip, deflate, br"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Connection",
+						"value": "keep-alive"
+					},
+					{
+						"key": "DNT",
+						"value": "1"
+					},
+					{
+						"key": "Origin",
+						"value": "chrome-extension://gmehhhfompinmcoabokhckceachkjmha"
+					}
+				],
+				"body": {
+					"mode": "graphql",
+					"graphql": {
+						"query": "{\n  orders {\n    id\n    customer {\n        id\n        firstName\n        lastName\n        email\n    }\n    salesperson {\n        id\n        firstName\n        lastName\n        email\n    }\n    orderLines {\n        product {\n            name\n            variety\n            size\n            price\n        }\n        quantity\n    }\n  }\n}",
+						"variables": ""
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/graphql",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Create complex order",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"query\": \"mutation CreateOrder($input: CreateOrderInput!) { createOrder(input: $input) { id customer { id firstName } salesPerson { id firstName } orderLines { id product { id name } quantity } } }\",\n    \"variables\": {\n      \"input\": {\n        \"orderId\": \"ORD-1001\",\n        \"customerId\": 1,\n        \"salespersonId\": 1,\n        \"orderLines\": [\n          { \"productId\": \"MWBLU20\", \"quantity\": 3 },\n          { \"productId\": \"MWBLU32\", \"quantity\": 5 }\n        ]\n      }\n    }\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/graphql",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Update complex order",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"query\": \"mutation UpdateOrder($input: UpdateOrderInput!) { updateOrder(input: $input) { id customer { id firstName } salesPerson { id firstName } orderLines { id product { id name } quantity } } }\",\n    \"variables\": {\n      \"input\": {\n        \"orderId\": \"ORD-1001\",\n        \"customerId\": 1,\n        \"salespersonId\": 2,\n        \"orderLines\": [\n          { \"productId\": \"MWBLU20\", \"quantity\": 3 },\n          { \"productId\": \"MWBLU32\", \"quantity\": 5 }\n        ]\n      }\n    }\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/graphql",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Delete complex order",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"query\": \"mutation DeleteOrder($id: ID!) { deleteOrder(id: $id) }\",\n    \"variables\": {\n      \"id\": \"ORD-1001\"\n    }\n  }",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/graphql",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"graphql"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

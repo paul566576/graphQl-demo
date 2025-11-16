@@ -1,0 +1,98 @@
+type Customer {
+    id: ID!,
+    firstName: String!,
+    lastName: String!,
+    email: String!,
+    phoneNumber: String!,
+    address: String!,
+    city: String!,
+    state: String!,
+    zipCode: String!
+}
+
+type Salesperson {
+    id: ID!,
+    firstName: String!,
+    lastName: String!,
+    email: String!,
+    phoneNumber: String!,
+    address: String!,
+    city: String!,
+    state: String!,
+    zipCode: String!
+}
+
+type Product {
+    id: ID!,
+    name: String!,
+    size: Int!,
+    variety: String!,
+    price: Float!,
+    status: String!
+}
+
+type Order {
+    id: ID!,
+    customer: Customer,
+    salesPerson: Salesperson,
+    orderLines: [OrderLine]!
+}
+
+type OrderLine {
+    id: ID!,
+    order: Order,
+    product: Product,
+    quantity: Int
+}
+
+
+input CreateCustomer {
+    firstName: String!,
+    lastName: String!,
+    email: String!,
+    phoneNumber: String!,
+    address: String!,
+    city: String!,
+    state: String!,
+    zipCode: String!
+}
+
+input OrderLineInput {
+    productId: ID!
+    quantity: Int!
+}
+
+input CreateOrderInput {
+    orderId: ID!
+    customerId: ID!
+    salespersonId: ID!
+    orderLines: [OrderLineInput]!
+}
+
+input UpdateOrderInput {
+    orderId: ID!
+    customerId: ID
+    salespersonId: ID
+    orderLines: [OrderLineInput]!
+}
+
+type Query {
+    customers: [Customer]!,
+    customerById(id: ID): Customer,
+    customerByEmail(email: String): Customer
+    salespersonById(id: ID): Salesperson
+    salespersonByEmail(email: String): Salesperson
+    products: [Product]!
+    productById(id: ID): Product
+    orders: [Order]!
+    orderById(id: ID): Order
+    salespeople: [Salesperson]!
+}
+
+type Mutation {
+    addCustomer(input: CreateCustomer) : Customer
+
+    createOrder(input: CreateOrderInput): Order
+    updateOrder(input: UpdateOrderInput): Order
+    deleteOrder(id: ID!): Boolean
+}
